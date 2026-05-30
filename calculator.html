@@ -64,20 +64,31 @@
 
             <button onclick="
             calculation = eval(calculation);
-            console.log(calculation);
+            displayCalculation();
+            localStorage.getItem('calculation', calculation);
             ">=</button>
         </p>
         <p>
             <button onclick="
             calculation = ''; 
-            console.log(`Calculator has been reset.`);"
-            >Reset</button>
+            
+            console.log(`Calculator has been reset.`);
+            localStorage.getItem('calculation', calculation);
+            ">Reset</button>
         </p>
+        <p class="js-calculation"></p>
         <script>
             let calculation = '';
             function updateCalculation(value){
                 calculation += value;
-                console.log(calculation);
+                displayCalculation();
+                localStorage.setItem('calculation', calculation);
+            }
+            function saveCalculation(){
+                localStorage.setItem('calculation', calculation);
+            }
+            function displayCalculation(){
+                document.querySelector('.js-calculation').innerHTML = calculation;
             }
         </script>
     </body>
