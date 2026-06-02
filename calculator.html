@@ -2,94 +2,89 @@
 <html> 
     <head>
         <title>Calculator</title>
+        <link rel="stylesheet" href="calculator.css">
     </head>
     <body>
+        <p class="js-calculation"></p>
+        
         <p>
             <button onclick="
             updateCalculation('1');"
-            >1</button>
+            class="gray-buttons">1</button>
 
             <button onclick="
             updateCalculation('2');"
-            >2</button>
+            class="gray-buttons">2</button>
 
             <button onclick="
             updateCalculation('3');"
-            >3</button>
+            class="gray-buttons">3</button>
+
+            <button onclick="
+            updateCalculation('+');"
+            class="calculation-buttons">+</button>
         </p>
         <p>
             <button onclick="
             updateCalculation('4');"
-            >4</button>
+            class="gray-buttons">4</button>
 
             <button onclick="
             updateCalculation('5');"
-            >5</button>
+            class="gray-buttons">5</button>
 
             <button onclick="
             updateCalculation('6');"
-            >6</button>
+            class="gray-buttons">6</button>
+
+            <button onclick="
+            updateCalculation('-');"
+            class="calculation-buttons">-</button>
         </p>
         <p>
             <button onclick="
             updateCalculation('7');"
-            >7</button>
+            class="gray-buttons">7</button>
 
             <button onclick="
             updateCalculation('8');"
-            >8</button>
+            class="gray-buttons">8</button>
 
             <button onclick="
             updateCalculation('9');"
-            >9</button>
+            class="gray-buttons">9</button>
+
+            <button onclick="
+            updateCalculation('*');"
+            class="calculation-buttons">*</button>
         </p>
         <p>
             <button onclick="
             updateCalculation('0');"
-            >0</button>
-        </p>
-        <p>
+            class="gray-buttons">0</button>
+           
             <button onclick="
-            updateCalculation('+');"
-            >+</button>
-            <button onclick="
-            updateCalculation('-');"
-            >-</button>
-            <button onclick="
-            updateCalculation('*');"
-            >*</button>
-            <button onclick="
-            updateCalculation('/');"
-            >/</button>
+            updateCalculation('.');"
+            class="gray-buttons">.</button>
 
             <button onclick="
             calculation = eval(calculation);
             displayCalculation();
             localStorage.getItem('calculation', calculation);
-            ">=</button>
+            "class="gray-buttons">=</button>
+            
+            <button onclick="
+            updateCalculation('/');"
+            class="calculation-buttons">/</button>
+
         </p>
         <p>
             <button onclick="
             calculation = ''; 
-            
-            console.log(`Calculator has been reset.`);
+            updateCalculation('');
             localStorage.getItem('calculation', calculation);
-            ">Reset</button>
+            "class="clear-button">Clear</button>
         </p>
-        <p class="js-calculation"></p>
-        <script>
-            let calculation = '';
-            function updateCalculation(value){
-                calculation += value;
-                displayCalculation();
-                localStorage.setItem('calculation', calculation);
-            }
-            function saveCalculation(){
-                localStorage.setItem('calculation', calculation);
-            }
-            function displayCalculation(){
-                document.querySelector('.js-calculation').innerHTML = calculation;
-            }
-        </script>
+        <script src="calculator.js"></script>
     </body>
 </html>
